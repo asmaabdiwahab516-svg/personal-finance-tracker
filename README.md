@@ -23,7 +23,9 @@ Generate financial summaries.
 
 # funtionality:
 Add income: Record money received.
+
 Add expenses: Record money spent.
+
 View transactions: See all recorded income and expenses.
 Manage categories: Organise expenses into food, transport, shopping and bills.
 Set budgets: Decide how much to spend monthly.
