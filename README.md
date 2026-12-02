@@ -1,7 +1,7 @@
 # Project Proposal
  Project Idea:
  # Personal Finance Tracker
-tracking their income, expenses and budget
+tracking their income, expenses and balance
 
  # Problem Statement
 Many people struggle to manage their money because they do not keep proper records of their income and daily expenses. This makes it difficult to understand their spending habits, control their budgets and know how much money they have remaining.
@@ -17,7 +17,6 @@ Young adults
 Add and record income.
 Record daily expenses.
 Categorise expenses, such as food, transport and shopping.
-Set monthly budgets.
 Calculate total income, expenses and remaining balance.
 Generate financial summaries.
 
@@ -27,8 +26,11 @@ Add income: Record money received.
 Add expenses: Record money spent.
 
 View transactions: See all recorded income and expenses.
+
 Manage categories: Organise expenses into food, transport, shopping and bills.
-Set budgets: Decide how much to spend monthly.
+
 Calculate balance: Automatically calculate how much money remains.
+
 Generate reports: Show total income, expenses and spending summaries.
+
 Store data: Save financial records in MySQL.
