@@ -1,4 +1,5 @@
 from transactions import add_transaction, get_transactions, update_transaction, delete_transaction
+
 # PERSONAL FINANCE TRACKER
 
 print("\n==========================================")
@@ -31,21 +32,6 @@ def get_amount(message):
             print("Invalid input! Please enter a number.")
 
 # 3. FUNCTION TO ADD INITIAL INCOME
-
-#def add_initial_income():
-
-    income = get_amount("Enter your monthly income (KSh): ")
-
-    transaction = {
-        "type": "Income",
-        "category": "Monthly income",
-        "amount": income
-    }
-
-    transactions.append(transaction)
-
-# Get starting income
-#add_initial_income()
 
 def add_initial_income():
 
@@ -430,7 +416,7 @@ while True:
 
     else:
 
-        print("Invalid choice. Please choose between 1 and 7.")
+        print("Invalid choice. Please choose between 1 and 9.")
 
 
 

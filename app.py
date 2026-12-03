@@ -5,7 +5,29 @@ from transactions import add_transaction, get_transactions, update_transaction, 
 st.title("Personal Finance Tracker")
 
 st.write("Welcome to my Personal Finance Tracker!")
+st.caption("Track your income , expenses and financial balance.")
+st.divider()
+transactions = get_transactions()
 
+total_income = 0
+total_expenses = 0
+
+for transaction in transactions:
+
+    if transaction[1] == "Income":
+        total_income = total_income + transaction[4]
+
+    elif transaction[1] == "Expense":
+        total_expenses = total_expenses + transaction[4]
+
+balance = total_income - total_expenses
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Total Income", total_income)
+col2.metric("Total Expenses", total_expenses)
+col3.metric("Remaining Balance", balance)
+st.divider()
 st.sidebar.title("Menu")
 
 page = st.sidebar.selectbox(
@@ -18,15 +40,17 @@ if page == "Add Income":
 
     st.header("Add Income")
 
-    category = st.text_input("Enter income category")
-    description = st.text_input("Enter description")
+    category = st.selectbox(
+        "Income source",
+         ["Salary", "Business", "Allowance","Gift","Scholarship","Other"]
+    )
     amount = st.number_input("Enter amount")
 
     if st.button("Save Income"):
 
-        if category != "" and description != "" and amount > 0:
+        if category != "" and  amount > 0:
 
-            add_transaction("Income", category, description, amount)
+            add_transaction("Income", category,category, amount)
 
             st.success("Income saved successfully!")
 
