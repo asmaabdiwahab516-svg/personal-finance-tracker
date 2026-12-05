@@ -2,11 +2,16 @@ import streamlit as st
 
 from transactions import add_transaction, get_transactions, update_transaction, delete_transaction
 
+
 st.title("Personal Finance Tracker")
 
 st.write("Welcome to my Personal Finance Tracker!")
-st.caption("Track your income , expenses and financial balance.")
+st.caption("Track your income, expenses and financial balance.")
 st.divider()
+
+
+# DASHBOARD SUMMARY
+
 transactions = get_transactions()
 
 total_income = 0
@@ -24,40 +29,64 @@ balance = total_income - total_expenses
 
 col1, col2, col3 = st.columns(3)
 
-col1.metric("Total Income", total_income)
-col2.metric("Total Expenses", total_expenses)
-col3.metric("Remaining Balance", balance)
+col1.metric("Total Income", f"KSh {total_income:,.2f}")
+col2.metric("Total Expenses", f"KSh {total_expenses:,.2f}")
+col3.metric("Remaining Balance", f"KSh {balance:,.2f}")
+
 st.divider()
+
+
+# MENU
+
 st.sidebar.title("Menu")
 
 page = st.sidebar.selectbox(
     "Choose an option",
-    ["Add Income", "Add Expense", "Transaction History", "Financial Summary", "Update Transaction", "Delete Transaction"]
+    [
+        "Add Income",
+        "Add Expense",
+        "Transaction History",
+        "Financial Summary",
+        "Update Transaction",
+        "Delete Transaction"
+    ]
 )
 
+
 # ADD INCOME
+
 if page == "Add Income":
 
     st.header("Add Income")
 
     category = st.selectbox(
         "Income source",
-         ["Salary", "Business", "Allowance","Gift","Scholarship","Other"]
+        ["Salary", "Business", "Allowance", "Gift", "Scholarship", "Other"]
     )
-    amount = st.number_input("Enter amount")
+
+    if category == "Other":
+        description = st.text_input("Describe your income")
+    else:
+        description = category
+
+    amount = st.number_input("Enter amount", min_value=0.0)
 
     if st.button("Save Income"):
 
-        if category != "" and  amount > 0:
+        if amount > 0 and description != "":
 
-            add_transaction("Income", category,category, amount)
+            add_transaction("Income", category, description, amount)
 
-            st.success("Income saved successfully!")
+            st.success(
+                f"Your income of KSh {amount:,.2f} from {description} has been saved!"
+            )
 
         else:
-            st.write("Please fill in all fields.")
+            st.warning("Please enter an amount greater than zero.")
+
 
 # ADD EXPENSE
+
 elif page == "Add Expense":
 
     st.header("Add Expense")
@@ -66,9 +95,12 @@ elif page == "Add Expense":
         "Select category",
         ["Food", "Transport", "Shopping", "Rent", "Bills", "Entertainment", "Other"]
     )
-
-    description = st.text_input("Enter description")
-    amount = st.number_input("Enter expense amount")
+    if category == "Other":
+             description = st.text_input("Describe your income")
+    else:
+             description = category
+   # description = st.text_input("Enter description")
+    amount = st.number_input("Enter expense amount", min_value=0.0)
 
     if st.button("Save Expense"):
 
@@ -79,26 +111,39 @@ elif page == "Add Expense":
             st.success("Expense saved successfully!")
 
         else:
-            st.write("Please enter a description and amount.")
+            st.warning("Please enter a description and an amount greater than zero.")
+
 
 # TRANSACTION HISTORY
+
 elif page == "Transaction History":
 
     st.header("Transaction History")
 
     transactions = get_transactions()
 
+    transaction_data = []
+
     for transaction in transactions:
 
-        st.write("ID:", transaction[0])
-        st.write("Type:", transaction[1])
-        st.write("Category:", transaction[2])
-        st.write("Description:", transaction[3])
-        st.write("Amount:", transaction[4])
+        transaction_dict = {
+            "ID": transaction[0],
+            "Type": transaction[1],
+            "Category": transaction[2],
+            "Description": transaction[3],
+            "Amount": transaction[4]
+        }
 
-        st.write("--------------------")
+        transaction_data.append(transaction_dict)
+
+    if transaction_data:
+        st.dataframe(transaction_data, use_container_width=True)
+    else:
+        st.info("No transactions have been recorded yet.")
+
 
 # FINANCIAL SUMMARY
+
 elif page == "Financial Summary":
 
     st.header("Financial Summary")
@@ -118,30 +163,51 @@ elif page == "Financial Summary":
 
     balance = total_income - total_expenses
 
-    st.write("Total Income:", total_income)
-    st.write("Total Expenses:", total_expenses)
-    st.write("Remaining Balance:", balance)
+    st.write("Total Income:", f"KSh {total_income:,.2f}")
+    st.write("Total Expenses:", f"KSh {total_expenses:,.2f}")
+    st.write("Remaining Balance:", f"KSh {balance:,.2f}")
+
+
+# UPDATE TRANSACTION
 
 elif page == "Update Transaction":
 
-        st.header("Update Transaction")
+    st.header("Update Transaction")
 
-        transaction_id = st.number_input("Enter transaction ID", min_value=1)
-        amount = st.number_input("Enter new amount", min_value=0.0)
+    transaction_id = st.number_input(
+        "Enter transaction ID",
+        min_value=1,
+        step=1
+    )
 
-        if st.button("Update"):
-            if amount > 0:
-                update_transaction(transaction_id, amount)
-                st.success("Transaction updated successfully!")
-            else:
-                st.write("Enter an amount greater than zero.")
+    amount = st.number_input("Enter new amount", min_value=0.0)
+
+    if st.button("Update"):
+
+        if amount > 0:
+
+            update_transaction(transaction_id, amount)
+
+            st.success("Transaction updated successfully!")
+
+        else:
+            st.warning("Enter an amount greater than zero.")
+
+
+# DELETE TRANSACTION
 
 elif page == "Delete Transaction":
 
-        st.header("Delete Transaction")
+    st.header("Delete Transaction")
 
-        transaction_id = st.number_input("Enter transaction ID", min_value=1)
+    transaction_id = st.number_input(
+        "Enter transaction ID",
+        min_value=1,
+        step=1
+    )
 
-        if st.button("Delete"):
-            delete_transaction(transaction_id)
-            st.success("Transaction deleted successfully!")
+    if st.button("Delete"):
+
+        delete_transaction(transaction_id)
+
+        st.success("Transaction deleted successfully!")
